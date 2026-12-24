@@ -118,3 +118,16 @@
   font-size: 12px;
   line-height: 1.5;
 }
+
+/* Message Composer */
+.lc-composer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+}
+
+.lc-composer__field {
+  flex: 1;
+  min-width: 0;
+}
