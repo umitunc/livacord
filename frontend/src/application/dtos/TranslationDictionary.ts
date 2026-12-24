@@ -132,6 +132,15 @@ export interface TranslationDictionary {
   readonly 'auth.error.termsRequired': string;
   readonly 'auth.error.emailTaken': string;
   readonly 'auth.aria.registerForm': string;
+  readonly 'chat.pinned.title': string;
+  readonly 'chat.empty.title': string;
+  readonly 'chat.empty.body': string;
+  readonly 'chat.composer.label': string;
+  readonly 'chat.composer.placeholder': string;
+  readonly 'chat.composer.send': string;
+  readonly 'chat.error.messageTooLong': string;
+  readonly 'chat.aria.messageList': string;
+  readonly 'chat.aria.pinnedNotes': string;
 }
 
 export type TranslationKey = keyof TranslationDictionary;

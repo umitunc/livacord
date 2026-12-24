@@ -3,6 +3,8 @@ import type { LocaleCode } from '@domain/entities/Preferences';
 import type { TranslationRepositoryPort } from '@domain/ports/TranslationRepositoryPort';
 import { authMessagesEn } from './auth.en';
 import { authMessagesTr } from './auth.tr';
+import { chatMessagesEn } from './chat.en';
+import { chatMessagesTr } from './chat.tr';
 import { commonMessagesEn } from './common.en';
 import { commonMessagesTr } from './common.tr';
 import { workspaceMessagesEn } from './workspace.en';
@@ -12,12 +14,14 @@ const trDictionary: TranslationDictionary = {
   ...commonMessagesTr,
   ...workspaceMessagesTr,
   ...authMessagesTr,
+  ...chatMessagesTr,
 };
 
 const enDictionary: TranslationDictionary = {
   ...commonMessagesEn,
   ...workspaceMessagesEn,
   ...authMessagesEn,
+  ...chatMessagesEn,
 };
 
 export class LocalizedTranslationRepository
