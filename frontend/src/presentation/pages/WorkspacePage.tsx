@@ -1,13 +1,14 @@
 import { useCallback, useMemo } from 'react';
-import { Send } from 'lucide-react';
 import { useToast } from 'truncgil-uxigl/core';
 import { WorkspaceShell } from '@presentation/components/layout/WorkspaceShell';
+import { ChatDrawer } from '@presentation/features/chat/components/ChatDrawer';
+import { MessageComposer } from '@presentation/features/chat/components/MessageComposer';
+import { useRoomChat } from '@presentation/features/chat/hooks/useRoomChat';
 import { CallStage } from '@presentation/features/workspace/components/CallStage';
 import { MediaControlBar } from '@presentation/features/workspace/components/MediaControlBar';
 import { RoomSidebar } from '@presentation/features/workspace/components/RoomSidebar';
 import { RoomSidebarHeader } from '@presentation/features/workspace/components/RoomSidebarHeader';
 import { SidebarUserBar } from '@presentation/features/workspace/components/SidebarUserBar';
-import { WorkspaceDrawerPlaceholder } from '@presentation/features/workspace/components/WorkspaceDrawerPlaceholder';
 import { WorkspaceHeader } from '@presentation/features/workspace/components/WorkspaceHeader';
 import { WorkspaceRail } from '@presentation/features/workspace/components/WorkspaceRail';
 import { useScreenShareSpotlight } from '@presentation/features/workspace/hooks/useScreenShareSpotlight';
@@ -42,6 +43,7 @@ export function WorkspacePage() {
   const canShareScreen = isCallRoom;
   const spotlight = useScreenShareSpotlight(state.screenShares, state.activeParticipants);
   const isSpotlight = isCallRoom && spotlight.isSpotlight;
+  const chat = useRoomChat(isCallRoom ? state.activeRoomId : null, workspaceFixtures.localUser);
 
   const handleCreateRoom = useCallback(() => {
     notify({
@@ -131,13 +133,14 @@ export function WorkspacePage() {
           <strong className="lc-drawer-title">{t('workspace.drawer.title')}</strong>
         ) : undefined
       }
-      drawer={isCallRoom ? <WorkspaceDrawerPlaceholder /> : undefined}
+      drawer={
+        isCallRoom ? (
+          <ChatDrawer messages={chat.messages} pinnedNotes={chat.pinnedNotes} />
+        ) : undefined
+      }
       drawerFooter={
         isCallRoom ? (
-          <div className="lc-composer-placeholder" aria-hidden="true">
-            <span>{t('workspace.drawer.composerPlaceholder')}</span>
-            <Send size={15} />
-          </div>
+          <MessageComposer key={state.activeRoomId} onSend={chat.sendMessage} />
         ) : undefined
       }
       isDrawerOpen={state.isDrawerOpen}
