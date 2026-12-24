@@ -68,9 +68,6 @@ export interface TranslationDictionary {
   readonly 'workspace.toast.deviceChangedTitle': string;
   readonly 'workspace.toast.deviceChanged': string;
   readonly 'workspace.drawer.title': string;
-  readonly 'workspace.drawer.placeholderTitle': string;
-  readonly 'workspace.drawer.placeholderBody': string;
-  readonly 'workspace.drawer.composerPlaceholder': string;
   readonly 'auth.hero.badge': string;
   readonly 'auth.hero.titleLead': string;
   readonly 'auth.hero.titleAccent': string;

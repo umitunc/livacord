@@ -42,7 +42,4 @@ export const workspaceMessagesEn = {
   'workspace.toast.deviceChangedTitle': 'Device changed',
   'workspace.toast.deviceChanged': '{device} is now in use.',
   'workspace.drawer.title': 'Chat & Notes',
-  'workspace.drawer.placeholderTitle': 'Chat and pinned notes',
-  'workspace.drawer.placeholderBody': 'The chat feed and pinned notes will live here soon.',
-  'workspace.drawer.composerPlaceholder': 'Write a message...',
 } as const;
