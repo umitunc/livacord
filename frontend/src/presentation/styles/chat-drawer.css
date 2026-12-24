@@ -40,3 +40,81 @@
 .lc-pinned-notes__list li::marker {
   color: var(--lc-cyan);
 }
+
+/* Message List */
+.lc-message-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lc-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lc-message__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lc-message__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lc-message__author {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lc-text-primary);
+}
+
+.lc-message__time {
+  font-size: 11px;
+  color: var(--lc-text-muted);
+}
+
+.lc-message__time::before {
+  content: '·';
+  margin-right: 6px;
+}
+
+.lc-message__body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lc-text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Empty State */
+.lc-message-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--lc-text-muted);
+}
+
+.lc-message-empty__title {
+  font-size: 13px;
+  color: var(--lc-text-primary);
+}
+
+.lc-message-empty__body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
