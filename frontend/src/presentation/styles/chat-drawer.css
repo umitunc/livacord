@@ -1,0 +1,42 @@
+/* Chat Drawer (#13, mockup 02) */
+
+/* Pinned Notes Card */
+.lc-pinned-notes {
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border-radius: var(--lc-radius-md);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--lc-bg-surface), var(--lc-bg-surface)) padding-box,
+    var(--lc-grad-pinned-border) border-box;
+}
+
+.lc-pinned-notes__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lc-text-primary);
+}
+
+.lc-pinned-notes__title svg {
+  color: var(--lc-magenta);
+}
+
+.lc-pinned-notes__list {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--lc-text-secondary);
+}
+
+.lc-pinned-notes__list li::marker {
+  color: var(--lc-cyan);
+}
