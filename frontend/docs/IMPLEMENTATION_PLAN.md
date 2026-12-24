@@ -41,7 +41,7 @@ Her madde ayrı bir küçük PR'dır (hedef < 400 satır); branch adı ve öneri
 ### Faz 2 — Ekran Paylaşımı Sahnesi, Yazışma, P2P & Moderasyon (Sprint 3)
 - [ ] `feature/screenshare-spotlight` — `Track.Source.ScreenShare` spotlight modu (`useScreenShareSpotlight`, `ScreenShareView`) ve 2×3 katılımcı ızgarası (mockup 02, 03)
   - `feat(stage): add ScreenShare spotlight layout selector` · `test(stage): add layout selector unit tests`
-- [ ] `feature/chat-drawer` — Sağ yazışma çekmecesi (`ChatDrawer`), gerçek zamanlı mesajlar ve sabitlenmiş not kartları (`FR-08`)
+- [x] `feature/chat-drawer` — Sağ yazışma çekmecesi (`ChatDrawer`), gerçek zamanlı mesajlar ve sabitlenmiş not kartları (`FR-08`)
   - `feat(chat): add chat drawer with message list` · `feat(chat): add pinned notes`
 - [ ] `feature/p2p-and-moderation` — 1-1 P2P çağrı, `CreateRoomModal`, RBAC rol seçici, `roomAdmin` moderasyon menüsü (`mute`/`remove`/`lock`) ve `403 Forbidden` ekranı (mockup 03, 05)
   - `feat(p2p): start direct call from participant` · `feat(moderation): add mute remove and lock actions` · `feat(rbac): add create room modal and 403 page`
