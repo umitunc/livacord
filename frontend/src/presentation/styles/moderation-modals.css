@@ -1,0 +1,186 @@
+/* CreateRoomModal & RbacRoleSelector (Mockup 05 — Dark & Light) */
+
+.lc-create-room__emblem {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.lc-create-room__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lc-create-room__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lc-create-room__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--lc-text-secondary);
+}
+
+/* Visibility Radio Cards */
+.lc-visibility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lc-visibility-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--lc-radius-md);
+  border: 1px solid var(--lc-border-default);
+  background: var(--lc-bg-elevated);
+  color: var(--lc-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.lc-visibility-card:hover {
+  border-color: var(--lc-border-accent);
+  background: var(--lc-bg-hover);
+}
+
+.lc-visibility-card__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--lc-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lc-bg-surface);
+  border: 1px solid var(--lc-border-subtle);
+  color: var(--lc-text-secondary);
+}
+
+.lc-visibility-card__copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lc-visibility-card__copy strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lc-text-primary);
+}
+
+.lc-visibility-card__copy span {
+  font-size: 0.75rem;
+  color: var(--lc-text-muted);
+}
+
+.lc-visibility-card__radio {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--lc-radius-pill);
+  border: 1.5px solid var(--lc-border-default);
+  position: relative;
+}
+
+.lc-visibility-card--selected.lc-visibility-card--public {
+  border-color: var(--lc-sky);
+  background: rgba(5, 179, 250, 0.1);
+  box-shadow: 0 0 0 1px rgba(5, 179, 250, 0.3);
+}
+
+.lc-visibility-card--selected.lc-visibility-card--public .lc-visibility-card__icon {
+  color: var(--lc-sky);
+  border-color: rgba(5, 179, 250, 0.4);
+}
+
+.lc-visibility-card--selected.lc-visibility-card--public .lc-visibility-card__radio {
+  border-color: var(--lc-sky);
+  background: radial-gradient(circle, var(--lc-sky) 0 42%, transparent 48%);
+}
+
+.lc-visibility-card--selected.lc-visibility-card--private {
+  border-color: var(--lc-violet);
+  background: var(--lc-badge-violet-bg);
+  box-shadow: 0 0 0 1px rgba(139, 44, 245, 0.35), 0 8px 22px rgba(139, 44, 245, 0.2);
+}
+
+.lc-visibility-card--selected.lc-visibility-card--private .lc-visibility-card__icon {
+  color: var(--lc-badge-violet-fg);
+  border-color: var(--lc-badge-violet-border);
+}
+
+.lc-visibility-card--selected.lc-visibility-card--private .lc-visibility-card__radio {
+  border-color: var(--lc-violet);
+  background: radial-gradient(circle, var(--lc-violet) 0 42%, transparent 48%);
+}
+
+/* RBAC Role Selector Chips */
+.lc-rbac-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lc-rbac-selector__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lc-rbac-chip--admin.lc-rbac-chip--selected {
+  border-color: var(--lc-cyan);
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.28);
+}
+
+.lc-rbac-chip--mentor.lc-rbac-chip--selected {
+  border-color: var(--lc-violet);
+  box-shadow: 0 0 0 1px rgba(139, 44, 245, 0.32);
+}
+
+.lc-rbac-selector__error {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--lc-danger);
+}
+
+/* Modal Footer & Gradient CTA */
+.lc-create-room__footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lc-create-room__submit {
+  background: linear-gradient(90deg, var(--lc-cyan) 0%, var(--lc-blue) 48%, var(--lc-magenta) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(29, 107, 255, 0.3);
+}
+
+@media (max-width: 640px) {
+  .lc-visibility-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-create-room__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .lc-create-room__footer button {
+    width: 100%;
+  }
+}

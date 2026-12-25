@@ -5,6 +5,8 @@ import { authMessagesEn } from './auth.en';
 import { authMessagesTr } from './auth.tr';
 import { commonMessagesEn } from './common.en';
 import { commonMessagesTr } from './common.tr';
+import { moderationMessagesEn } from './moderation.en';
+import { moderationMessagesTr } from './moderation.tr';
 import { workspaceMessagesEn } from './workspace.en';
 import { workspaceMessagesTr } from './workspace.tr';
 
@@ -12,12 +14,14 @@ const trDictionary: TranslationDictionary = {
   ...commonMessagesTr,
   ...workspaceMessagesTr,
   ...authMessagesTr,
+  ...moderationMessagesTr,
 };
 
 const enDictionary: TranslationDictionary = {
   ...commonMessagesEn,
   ...workspaceMessagesEn,
   ...authMessagesEn,
+  ...moderationMessagesEn,
 };
 
 export class LocalizedTranslationRepository

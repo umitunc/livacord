@@ -1,0 +1,128 @@
+/* RoomMembersModal (Dark & Light) */
+
+.lc-members-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lc-members-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lc-border-subtle);
+}
+
+.lc-members-modal__roles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lc-members-modal__roles-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--lc-text-muted);
+}
+
+.lc-members-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 136px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.lc-members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.lc-members-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--lc-radius-sm);
+  border: 1px solid var(--lc-border-subtle);
+  background: var(--lc-bg-elevated);
+}
+
+.lc-members-list__identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lc-members-list__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lc-members-list__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lc-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc-members-list__email {
+  font-size: 0.75rem;
+  color: var(--lc-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc-members-list__controls {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-members-list__empty {
+  margin: 8px 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--lc-text-muted);
+}
+
+.lc-members-modal__footer {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .lc-members-add {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-members-list__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lc-members-list__controls {
+    justify-content: space-between;
+  }
+
+  .lc-members-modal__footer button {
+    width: 100%;
+  }
+}
