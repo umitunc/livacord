@@ -2,7 +2,13 @@ node_modules
 dist
 coverage
 .env
+.env.*
+!.env.example
 *.local
+*.pem
+*.key
+*.crt
+docker-compose.override.yml
 .DS_Store
 *.log
 *.tsbuildinfo

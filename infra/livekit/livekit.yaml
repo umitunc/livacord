@@ -1,0 +1,33 @@
+# =============================================================================
+# Livacord LiveKit SFU Configuration (100% Secret-Free)
+# API keys are NEVER stored in this file; they are injected at runtime via
+# the LIVEKIT_KEYS environment variable in docker-compose.yml.
+# =============================================================================
+
+port: 7880
+bind_addresses:
+  - ""
+
+rtc:
+  # ICE over TCP fallback port when corporate firewalls block UDP
+  tcp_port: 7881
+  # Single-port UDP mux for reliable Docker Desktop & bridge networking
+  udp_port: 7882
+  # Set to `true` in production (or switch to port_range_start: 50000 / port_range_end: 60000
+  # with host networking when hosting on a dedicated public server)
+  use_external_ip: false
+
+redis:
+  address: redis:6379
+
+# Production TURN/TLS (optional — enable with a real domain and valid TLS certificates
+# when supporting clients behind strict corporate NAT/firewalls):
+# turn:
+#   enabled: true
+#   domain: turn.example.com
+#   tls_port: 5349
+#   udp_port: 3478
+#   external_tls: false
+
+logging:
+  level: info
