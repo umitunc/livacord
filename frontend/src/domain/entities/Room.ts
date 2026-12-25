@@ -6,4 +6,7 @@ export interface Room {
   readonly id: string;
   readonly kind: RoomKind;
   readonly visibility: RoomVisibility;
+  readonly allowedRoles?: readonly string[];
+  readonly customName?: string;
+  readonly isRestricted?: boolean;
 }
