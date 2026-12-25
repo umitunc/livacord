@@ -14,6 +14,10 @@ describe('LocalizedTranslationRepository', () => {
     expect(trKeys).toEqual(enKeys);
     expect(tr['common.locale.code']).toBe('TR');
     expect(en['common.locale.code']).toBe('EN');
+    expect(tr['forbidden.badge']).toBe('HTTP 403 · FORBIDDEN');
+    expect(en['forbidden.badge']).toBe('HTTP 403 · FORBIDDEN');
+    expect(tr['moderation.createRoom.title']).toBe('Yeni Oda Oluştur');
+    expect(en['moderation.createRoom.title']).toBe('Create New Room');
   });
 
   it('ensures every translation entry in both locales is a non-empty string', () => {
