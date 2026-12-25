@@ -5,17 +5,40 @@
   gap: 2px;
 }
 
+.lc-room-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lc-room-group__header .lc-section-label {
+  margin-bottom: 4px;
+}
+
+.lc-room-group__action {
+  color: var(--lc-text-muted);
+}
+
 .lc-room-row {
   display: flex;
   flex-direction: column;
 }
 
+.lc-room-row__line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
 .lc-room-row__button {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  width: 100%;
   padding: 7px 8px;
   border: 1px solid transparent;
   border-radius: var(--lc-radius-sm);
@@ -72,6 +95,26 @@
   display: inline-flex;
   align-items: center;
   color: var(--lc-badge-violet-fg);
+}
+
+.lc-room-row__p2p-pill {
+  padding: 1px 6px;
+  border-radius: var(--lc-radius-pill);
+  border: 1px solid var(--lc-border-accent);
+  background: var(--lc-bg-active);
+  color: var(--lc-sky);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.lc-room-row__call-btn {
+  flex-shrink: 0;
+  color: var(--lc-text-muted);
+}
+
+.lc-room-row__call-btn:hover {
+  color: var(--lc-cyan);
 }
 
 .lc-member-row__name {

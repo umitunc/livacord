@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react';
 import { Hash, MonitorPlay } from 'lucide-react';
 import type { Participant } from '@domain/entities/Participant';
 import type { RoomKind } from '@domain/entities/Room';
 import type { ScreenShareSession } from '@domain/entities/ScreenShareSession';
-import { AvatarWithPresence } from '@presentation/components/common';
 import { useTranslation } from '@presentation/hooks/useTranslation';
 import { useScreenShareSpotlight } from '../hooks/useScreenShareSpotlight';
+import { ParticipantGrid } from './ParticipantGrid';
 import { ScreenShareView } from './ScreenShareView';
 
 export interface CallStageProps {
@@ -12,6 +13,9 @@ export interface CallStageProps {
   readonly activeRoomKind: RoomKind | null;
   readonly participants: readonly Participant[];
   readonly screenShares: readonly ScreenShareSession[];
+  readonly localUserId?: string;
+  readonly onStartDirectCall?: (participant: Participant) => void;
+  readonly renderModerationControl?: (participant: Participant) => ReactNode;
 }
 
 export function CallStage({
@@ -19,6 +23,9 @@ export function CallStage({
   activeRoomKind,
   participants,
   screenShares,
+  localUserId,
+  onStartDirectCall,
+  renderModerationControl,
 }: CallStageProps) {
   const { t } = useTranslation();
   const spotlight = useScreenShareSpotlight(screenShares, participants);
@@ -67,28 +74,12 @@ export function CallStage({
 
   return (
     <section className="lc-call-stage lc-call-stage--grid" data-stage-layout="grid">
-      <div className="lc-avatar-grid">
-        {participants.map((participant) => (
-          <article
-            key={participant.id}
-            className={
-              participant.isSpeaking
-                ? 'lc-avatar-grid__tile lc-avatar-grid__tile--speaking'
-                : 'lc-avatar-grid__tile'
-            }
-          >
-            <AvatarWithPresence
-              name={participant.displayName}
-              size="lg"
-              status={participant.presence}
-              isSpeaking={participant.isSpeaking}
-              isMuted={participant.isMuted}
-              isAdmin={participant.isAdmin}
-            />
-            <span className="lc-avatar-grid__name">{participant.displayName}</span>
-          </article>
-        ))}
-      </div>
+      <ParticipantGrid
+        participants={participants}
+        localUserId={localUserId}
+        onStartDirectCall={onStartDirectCall}
+        renderModerationControl={renderModerationControl}
+      />
     </section>
   );
 }

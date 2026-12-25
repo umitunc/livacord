@@ -24,11 +24,11 @@ const elifKaya: Participant = {
 const canDemir: Participant = {
   id: 'can-demir',
   displayName: 'Can Demir',
-  presence: 'busy',
-  isSpeaking: false,
-  isMuted: true,
+  presence: 'online',
+  isSpeaking: true,
+  isMuted: false,
   isAdmin: false,
-  hasVideo: true,
+  hasVideo: false,
 };
 
 const selinArslan: Participant = {
@@ -39,6 +39,26 @@ const selinArslan: Participant = {
   isMuted: true,
   isAdmin: false,
   hasVideo: true,
+};
+
+const burakYilmaz: Participant = {
+  id: 'burak-yilmaz',
+  displayName: 'Burak Yılmaz',
+  presence: 'online',
+  isSpeaking: false,
+  isMuted: false,
+  isAdmin: false,
+  hasVideo: true,
+};
+
+const denizKaya: Participant = {
+  id: 'deniz-kaya',
+  displayName: 'Deniz Kaya',
+  presence: 'busy',
+  isSpeaking: false,
+  isMuted: true,
+  isAdmin: false,
+  hasVideo: false,
 };
 
 const muratSahin: Participant = {
@@ -78,7 +98,14 @@ export const workspaceFixtures: WorkspaceFixtures = {
     'board-room': 'workspace.room.boardRoom',
   },
   participantsByRoom: {
-    'sprint-review-stage': [ahmetYilmaz, elifKaya, canDemir, selinArslan],
+    'sprint-review-stage': [
+      ahmetYilmaz,
+      elifKaya,
+      canDemir,
+      selinArslan,
+      burakYilmaz,
+      denizKaya,
+    ],
     'general-chat': [ahmetYilmaz, elifKaya, canDemir],
     'architecture-review': [elifKaya, selinArslan],
     'board-room': [selinArslan],
@@ -91,7 +118,7 @@ export const workspaceFixtures: WorkspaceFixtures = {
     presence: 'online',
     isSpeaking: false,
     isMuted: false,
-    isAdmin: false,
+    isAdmin: true,
     hasVideo: false,
     tag: '#0024',
   },

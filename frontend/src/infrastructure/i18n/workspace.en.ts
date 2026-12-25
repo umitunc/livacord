@@ -45,4 +45,10 @@ export const workspaceMessagesEn = {
   'workspace.drawer.placeholderTitle': 'Chat and pinned notes',
   'workspace.drawer.placeholderBody': 'The chat feed and pinned notes will live here soon.',
   'workspace.drawer.composerPlaceholder': 'Write a message...',
+  'workspace.header.roomLocked': 'Locked',
+  'workspace.grid.speaking': 'Speaking',
+  'workspace.grid.cameraOff': 'Camera off',
+  'workspace.grid.overflow': '+{count} more',
+  'workspace.grid.ariaLabel': 'Participant grid',
+  'workspace.sidebar.p2pBadge': 'P2P',
 } as const;

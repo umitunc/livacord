@@ -45,4 +45,10 @@ export const workspaceMessagesTr = {
   'workspace.drawer.placeholderTitle': 'Sohbet ve sabitlenmiş notlar',
   'workspace.drawer.placeholderBody': 'Sohbet akışı ve sabitlenmiş notlar yakında burada yer alacak.',
   'workspace.drawer.composerPlaceholder': 'Mesaj yaz...',
+  'workspace.header.roomLocked': 'Kilitli',
+  'workspace.grid.speaking': 'Konuşuyor',
+  'workspace.grid.cameraOff': 'Kamera kapalı',
+  'workspace.grid.overflow': '+{count} kişi daha',
+  'workspace.grid.ariaLabel': 'Katılımcı ızgarası',
+  'workspace.sidebar.p2pBadge': 'P2P',
 } as const;

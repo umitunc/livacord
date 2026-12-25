@@ -5,18 +5,26 @@ import { authMessagesEn } from './auth.en';
 import { authMessagesTr } from './auth.tr';
 import { commonMessagesEn } from './common.en';
 import { commonMessagesTr } from './common.tr';
+import { directCallMessagesEn } from './directCall.en';
+import { directCallMessagesTr } from './directCall.tr';
+import { moderationMessagesEn } from './moderation.en';
+import { moderationMessagesTr } from './moderation.tr';
 import { workspaceMessagesEn } from './workspace.en';
 import { workspaceMessagesTr } from './workspace.tr';
 
 const trDictionary: TranslationDictionary = {
   ...commonMessagesTr,
   ...workspaceMessagesTr,
+  ...moderationMessagesTr,
+  ...directCallMessagesTr,
   ...authMessagesTr,
 };
 
 const enDictionary: TranslationDictionary = {
   ...commonMessagesEn,
   ...workspaceMessagesEn,
+  ...moderationMessagesEn,
+  ...directCallMessagesEn,
   ...authMessagesEn,
 };
 

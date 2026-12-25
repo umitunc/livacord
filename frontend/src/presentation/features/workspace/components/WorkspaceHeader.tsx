@@ -21,6 +21,7 @@ export interface WorkspaceHeaderProps {
   readonly roomKind?: RoomKind | null;
   readonly participantCount: number;
   readonly isSpotlight: boolean;
+  readonly isRoomLocked?: boolean;
 }
 
 export function WorkspaceHeader({
@@ -28,6 +29,7 @@ export function WorkspaceHeader({
   roomKind,
   participantCount,
   isSpotlight,
+  isRoomLocked = false,
 }: WorkspaceHeaderProps) {
   const { t } = useTranslation();
   const isTextChannel = roomKind === 'text';
@@ -52,6 +54,14 @@ export function WorkspaceHeader({
         </div>
       </div>
       <div className="lc-header-actions">
+        {isRoomLocked ? (
+          <StatusBadge
+            variant="private"
+            size="sm"
+            labelKey="workspace.header.roomLocked"
+            className="lc-header-locked"
+          />
+        ) : null}
         {isSpotlight ? (
           <StatusBadge variant="spotlight" size="sm" className="lc-header-spotlight" />
         ) : null}

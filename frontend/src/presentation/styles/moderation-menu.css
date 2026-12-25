@@ -1,0 +1,58 @@
+/* roomAdmin Moderation Popover & Confirmation Modal (Mockup 03) */
+.lc-moderation-menu {
+  display: inline-flex;
+}
+
+.uxu-popover.lc-moderation-popover {
+  background: var(--lc-bg-surface);
+  border-color: var(--lc-border-default);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--lc-shadow-floating);
+}
+
+.lc-moderation-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lc-moderation-menu__header {
+  display: flex;
+  align-items: center;
+  padding: 2px 4px 6px;
+}
+
+.lc-moderation-menu__item {
+  justify-content: flex-start;
+  border-radius: var(--lc-radius-xs);
+  font-weight: 500;
+}
+
+.lc-moderation-menu__item--danger {
+  color: var(--lc-magenta);
+}
+
+.lc-moderation-menu__item--danger:hover {
+  background: rgba(255, 46, 126, 0.12);
+  color: var(--lc-magenta);
+}
+
+.lc-moderation-menu__divider {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--lc-border-subtle);
+}
+
+.lc-moderation-confirm__body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--lc-text-secondary);
+}
+
+.lc-moderation-confirm__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
