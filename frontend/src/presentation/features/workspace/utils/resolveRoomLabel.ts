@@ -11,9 +11,9 @@ export function resolveRoomLabel(
   translate: TranslateLabel,
 ): string {
   if (room.kind === 'p2p') {
-    return participantsByRoom[room.id]?.[0]?.displayName ?? room.id;
+    return participantsByRoom[room.id]?.[0]?.displayName ?? room.customName ?? room.id;
   }
 
   const nameKey = roomNameKeys[room.id];
-  return nameKey ? translate(nameKey) : room.id;
+  return nameKey ? translate(nameKey) : (room.customName ?? room.id);
 }

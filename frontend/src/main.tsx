@@ -12,6 +12,8 @@ import '@presentation/styles/media-control-bar.css';
 import '@presentation/styles/auth-hero.css';
 import '@presentation/styles/auth-card.css';
 import '@presentation/styles/forbidden-page.css';
+import '@presentation/styles/moderation-modals.css';
+import '@presentation/styles/room-members-modal.css';
 import '@presentation/styles/mobile.css';
 import { WorkspaceProvider } from '@presentation/providers/WorkspaceProvider';
 import { App } from './App';

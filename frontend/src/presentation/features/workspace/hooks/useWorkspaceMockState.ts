@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { Participant } from '@domain/entities/Participant';
+import type { Room } from '@domain/entities/Room';
 import type { ScreenShareSession } from '@domain/entities/ScreenShareSession';
 import { workspaceFixtures } from '../mocks/workspaceFixtures';
 import type { DeviceCategory, WorkspaceSelectedDevices } from '../workspaceTypes';
@@ -30,7 +31,9 @@ function resolveDesktopDrawerOpen(): boolean {
   return typeof window === 'undefined' || window.innerWidth > DESKTOP_DRAWER_BREAKPOINT;
 }
 
-export function useWorkspaceMockState(): WorkspaceMockState {
+export function useWorkspaceMockState(
+  rooms: readonly Room[] = workspaceFixtures.rooms,
+): WorkspaceMockState {
   const [activeRoomId, setActiveRoomId] = useState<string | null>(
     workspaceFixtures.defaultRoomId,
   );
@@ -43,7 +46,7 @@ export function useWorkspaceMockState(): WorkspaceMockState {
     workspaceFixtures.selectedDevices,
   );
 
-  const activeRoom = workspaceFixtures.rooms.find((room) => room.id === activeRoomId);
+  const activeRoom = rooms.find((room) => room.id === activeRoomId);
   const activeRoomKind = activeRoom?.kind ?? null;
 
   const activeParticipants = useMemo<readonly Participant[]>(() => {
