@@ -1,0 +1,22 @@
+# =============================================================================
+# Livacord Caddy Reverse Proxy & wss:// TLS Termination
+# - Local dev:  LIVEKIT_DOMAIN=localhost, CADDY_TLS_MODE=internal
+# - Production: LIVEKIT_DOMAIN=rtc.example.com, CADDY_TLS_MODE=ops@example.com
+# =============================================================================
+
+{$LIVEKIT_DOMAIN:localhost} {
+	tls {$CADDY_TLS_MODE:internal}
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Caddy transparently upgrades WebSocket connections (wss:// -> ws://livekit:7880/rtc)
+	reverse_proxy livekit:7880 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Real-IP {remote_host}
+	}
+}
