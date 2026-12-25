@@ -174,6 +174,9 @@ export interface TranslationDictionary {
   readonly 'moderation.members.title': string;
   readonly 'moderation.members.subtitle': string;
   readonly 'moderation.members.openButton': string;
+  readonly 'moderation.members.buttonLabel': string;
+  readonly 'moderation.members.allowedRolesPrefix': string;
+  readonly 'moderation.members.lastAdminAlertTitle': string;
   readonly 'moderation.members.addSectionTitle': string;
   readonly 'moderation.members.namePlaceholder': string;
   readonly 'moderation.members.emailPlaceholder': string;
