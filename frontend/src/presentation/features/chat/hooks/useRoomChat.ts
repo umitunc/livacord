@@ -7,6 +7,7 @@ import {
   validateChatMessage,
 } from '@domain/utils/validateChatMessage';
 import { chatMessagesByRoom, pinnedNotesByRoom } from '../mocks/chatFixtures';
+import { createLocalId } from '../utils/createLocalId';
 
 const NO_MESSAGES: readonly ChatMessage[] = [];
 const NO_NOTES: readonly PinnedNote[] = [];
@@ -42,7 +43,7 @@ export function useRoomChat(roomId: string | null, author: Participant): RoomCha
       }
 
       const message: ChatMessage = {
-        id: crypto.randomUUID(),
+        id: createLocalId('msg'),
         roomId,
         authorId: author.id,
         authorName: author.displayName,
