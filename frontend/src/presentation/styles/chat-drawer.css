@@ -7,7 +7,7 @@
   border-radius: var(--lc-radius-md);
   border: 1px solid transparent;
   background:
-    linear-gradient(var(--lc-bg-surface), var(--lc-bg-surface)) padding-box,
+    linear-gradient(var(--lc-pinned-bg), var(--lc-pinned-bg)) padding-box,
     var(--lc-grad-pinned-border) border-box;
 }
 
