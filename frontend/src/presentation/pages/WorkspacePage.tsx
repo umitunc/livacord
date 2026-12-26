@@ -135,7 +135,12 @@ export function WorkspacePage() {
       }
       drawer={
         isCallRoom ? (
-          <ChatDrawer messages={chat.messages} pinnedNotes={chat.pinnedNotes} />
+          <ChatDrawer
+            key={state.activeRoomId}
+            messages={chat.messages}
+            pinnedNotes={chat.pinnedNotes}
+            currentUserId={workspaceFixtures.localUser.id}
+          />
         ) : undefined
       }
       drawerFooter={
