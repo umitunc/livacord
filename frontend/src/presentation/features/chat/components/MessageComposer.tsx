@@ -47,7 +47,6 @@ export function MessageComposer({ onSend }: MessageComposerProps) {
           onChange={handleChange}
           placeholder={t('chat.composer.placeholder')}
           aria-label={t('chat.composer.label')}
-          maxLength={MAX_CHAT_MESSAGE_LENGTH}
           errorText={errorText}
         />
       </div>
