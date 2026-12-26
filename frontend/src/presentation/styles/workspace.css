@@ -63,7 +63,6 @@
   font-family: var(--lc-font-mono);
 }
 
-/* Drawer Composer Placeholder (replaced by #13 ChatDrawer) */
 /* Workspace Header Bar */
 .lc-header-bar {
   display: flex;
