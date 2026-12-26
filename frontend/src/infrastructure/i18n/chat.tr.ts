@@ -5,6 +5,7 @@ export const chatMessagesTr = {
   'chat.composer.label': 'Mesaj',
   'chat.composer.placeholder': 'Mesaj yaz...',
   'chat.composer.send': 'Mesajı gönder',
+  'chat.composer.pin': 'Taslağı not olarak sabitle',
   'chat.error.messageTooLong': 'Mesaj en fazla {max} karakter olabilir.',
   'chat.aria.messageList': 'Sohbet mesajları',
   'chat.aria.pinnedNotes': 'Sabitlenmiş notlar',

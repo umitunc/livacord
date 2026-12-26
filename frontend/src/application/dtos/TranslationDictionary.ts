@@ -135,6 +135,7 @@ export interface TranslationDictionary {
   readonly 'chat.composer.label': string;
   readonly 'chat.composer.placeholder': string;
   readonly 'chat.composer.send': string;
+  readonly 'chat.composer.pin': string;
   readonly 'chat.error.messageTooLong': string;
   readonly 'chat.aria.messageList': string;
   readonly 'chat.aria.pinnedNotes': string;

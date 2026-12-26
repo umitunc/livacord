@@ -5,6 +5,7 @@ export const chatMessagesEn = {
   'chat.composer.label': 'Message',
   'chat.composer.placeholder': 'Write a message...',
   'chat.composer.send': 'Send message',
+  'chat.composer.pin': 'Pin draft as a note',
   'chat.error.messageTooLong': 'Messages can be at most {max} characters.',
   'chat.aria.messageList': 'Chat messages',
   'chat.aria.pinnedNotes': 'Pinned notes',
