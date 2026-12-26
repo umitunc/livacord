@@ -68,9 +68,6 @@ export interface TranslationDictionary {
   readonly 'workspace.toast.deviceChangedTitle': string;
   readonly 'workspace.toast.deviceChanged': string;
   readonly 'workspace.drawer.title': string;
-  readonly 'workspace.drawer.placeholderTitle': string;
-  readonly 'workspace.drawer.placeholderBody': string;
-  readonly 'workspace.drawer.composerPlaceholder': string;
   readonly 'auth.hero.badge': string;
   readonly 'auth.hero.titleLead': string;
   readonly 'auth.hero.titleAccent': string;
@@ -132,6 +129,16 @@ export interface TranslationDictionary {
   readonly 'auth.error.termsRequired': string;
   readonly 'auth.error.emailTaken': string;
   readonly 'auth.aria.registerForm': string;
+  readonly 'chat.pinned.title': string;
+  readonly 'chat.empty.title': string;
+  readonly 'chat.empty.body': string;
+  readonly 'chat.composer.label': string;
+  readonly 'chat.composer.placeholder': string;
+  readonly 'chat.composer.send': string;
+  readonly 'chat.composer.pin': string;
+  readonly 'chat.error.messageTooLong': string;
+  readonly 'chat.aria.messageList': string;
+  readonly 'chat.aria.pinnedNotes': string;
 }
 
 export type TranslationKey = keyof TranslationDictionary;

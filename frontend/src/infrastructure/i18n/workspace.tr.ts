@@ -42,7 +42,4 @@ export const workspaceMessagesTr = {
   'workspace.toast.deviceChangedTitle': 'Cihaz değiştirildi',
   'workspace.toast.deviceChanged': '{device} artık kullanılıyor.',
   'workspace.drawer.title': 'Sohbet & Notlar',
-  'workspace.drawer.placeholderTitle': 'Sohbet ve sabitlenmiş notlar',
-  'workspace.drawer.placeholderBody': 'Sohbet akışı ve sabitlenmiş notlar yakında burada yer alacak.',
-  'workspace.drawer.composerPlaceholder': 'Mesaj yaz...',
 } as const;

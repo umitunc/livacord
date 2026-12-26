@@ -63,20 +63,6 @@
   font-family: var(--lc-font-mono);
 }
 
-/* Drawer Composer Placeholder (replaced by #13 ChatDrawer) */
-.lc-composer-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 12px;
-  padding: 10px 14px;
-  border-radius: var(--lc-radius-sm);
-  background: var(--lc-bg-surface);
-  border: 1px solid var(--lc-border-subtle);
-  color: var(--lc-text-muted);
-  font-size: 13px;
-}
-
 /* Workspace Header Bar */
 .lc-header-bar {
   display: flex;
@@ -143,26 +129,4 @@
 
 .lc-user-bar__mic-muted {
   color: var(--lc-magenta);
-}
-
-/* Workspace Drawer Placeholder (replaced by #13 ChatDrawer) */
-.lc-drawer-placeholder {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 14px;
-}
-
-.lc-drawer-placeholder__title {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--lc-text-primary);
-}
-
-.lc-drawer-placeholder__body {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--lc-text-secondary);
 }
