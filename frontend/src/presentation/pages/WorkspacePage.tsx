@@ -140,7 +140,11 @@ export function WorkspacePage() {
       }
       drawerFooter={
         isCallRoom ? (
-          <MessageComposer key={state.activeRoomId} onSend={chat.sendMessage} />
+          <MessageComposer
+            key={state.activeRoomId}
+            onSend={chat.sendMessage}
+            onPin={chat.pinNote}
+          />
         ) : undefined
       }
       isDrawerOpen={state.isDrawerOpen}
