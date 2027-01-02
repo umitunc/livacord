@@ -25,20 +25,22 @@ function uploadDir(localDist, remoteDir, preserveNames = []) {
   console.log(`\nUploading ${localDist} -> ${SSH_HOST}:${remoteDir}`);
   if (dryRun) return;
 
-  run(`ssh ${SSH_HOST} "mkdir -p ${remoteDir}"`);
+  run(`ssh -n -o BatchMode=yes -o ConnectTimeout=15 ${SSH_HOST} "mkdir -p ${remoteDir}"`);
 
   if (preserveNames.length === 0) {
     // Clean target dir completely for isolated subpath (/app)
-    run(`ssh ${SSH_HOST} "rm -rf ${remoteDir}/*"`);
+    run(`ssh -n -o BatchMode=yes -o ConnectTimeout=15 ${SSH_HOST} "rm -rf ${remoteDir}/*"`);
   } else {
     // Clean landing root while preserving app/ and other named entries
     const findExcludes = preserveNames.map((name) => `! -name '${name}'`).join(' ');
     run(
-      `ssh ${SSH_HOST} "find ${remoteDir} -mindepth 1 -maxdepth 1 ${findExcludes} -exec rm -rf {} +"`,
+      `ssh -n -o BatchMode=yes -o ConnectTimeout=15 ${SSH_HOST} "find ${remoteDir} -mindepth 1 -maxdepth 1 ${findExcludes} -exec rm -rf {} +"`,
     );
   }
 
-  run(`scp -r "${localDist}/." "${SSH_HOST}:${remoteDir}/"`);
+  run(
+    `tar -C "${localDist}" -czf - . | ssh -o BatchMode=yes -o ConnectTimeout=15 ${SSH_HOST} "tar -xzf - -C ${remoteDir}"`,
+  );
 }
 
 const version = readRootVersion();
