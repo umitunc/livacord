@@ -2,23 +2,26 @@ name: Kanban Board Automation
 
 on:
   issues:
-    types: [assigned, closed, reopened]
+    types: [opened, assigned, unassigned, closed, reopened]
   create:
-  pull_request_target:
-    types: [opened, reopened, ready_for_review, closed]
-  pull_request_review:
-    types: [submitted]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
-  issues: read
+  issues: write
   pull-requests: read
+
+concurrency:
+  group: kanban-sync-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   sync-kanban:
     runs-on: ubuntu-latest
     steps:
-      - name: Move linked issue(s) on Livacord Kanban Board
+      - name: Reconcile issues, branches, PRs, reviews & milestones on Kanban Board
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.PROJECT_TOKEN }}
@@ -32,66 +35,61 @@ jobs:
               'In Review': '019ebb5e',
               Done: 'e9addbb5',
             };
+            const STATUS_RANK = {
+              Backlog: 0,
+              Todo: 1,
+              'In Progress': 2,
+              'In Review': 3,
+              Done: 4,
+            };
 
             const { owner, repo } = context.repo;
             const event = context.eventName;
             const payload = context.payload;
+            const tokenOwnerLower = owner.toLowerCase();
+            const tokenRepoLower = repo.toLowerCase();
 
             function extractIssueNumbersFromText(text) {
               if (!text) return [];
               const found = new Set();
-              const re = /(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|part of|refs?)\s*:?\s*#(\d+)/gi;
-              for (const m of text.matchAll(re)) found.add(Number(m[1]));
+              const re = /(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|part of|refs?)\s*:?\s*(?:([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+))?#(\d+)/gi;
+              for (const m of text.matchAll(re)) {
+                const refOwner = m[1];
+                const refRepo = m[2];
+                if (refOwner && refRepo) {
+                  if (refOwner.toLowerCase() !== tokenOwnerLower || refRepo.toLowerCase() !== tokenRepoLower) {
+                    continue; // Skip cross-repo references (e.g. fork#9)
+                  }
+                }
+                found.add(Number(m[3]));
+              }
               return [...found];
             }
 
             function extractIssueNumbersFromBranch(branch) {
               if (!branch) return [];
+              const lower = branch.toLowerCase();
+              if (['main', 'master', 'develop', 'dev', 'staging'].includes(lower)) return [];
               const found = new Set();
               for (const m of branch.matchAll(/(?:^|[\/_-])(?:issue[-_])?(\d+)(?:[-_\/]|$)/gi)) {
-                found.add(Number(m[1]));
+                const num = Number(m[1]);
+                if (num > 0 && num < 100000 && !(num >= 2020 && num <= 2035)) {
+                  found.add(num);
+                }
               }
               return [...found];
             }
 
-            async function getLinkedIssuesForPr(pr) {
-              const numbers = new Set();
-              try {
-                const res = await github.graphql(
-                  `query($owner: String!, $repo: String!, $number: Int!) {
-                    repository(owner: $owner, name: $repo) {
-                      pullRequest(number: $number) {
-                        closingIssuesReferences(first: 20) { nodes { number } }
-                      }
-                    }
-                  }`,
-                  { owner, repo, number: pr.number }
-                );
-                for (const node of res?.repository?.pullRequest?.closingIssuesReferences?.nodes || []) {
-                  numbers.add(node.number);
-                }
-              } catch (err) {
-                core.warning(`Could not query closingIssuesReferences: ${err.message}`);
-              }
-              for (const n of extractIssueNumbersFromText(`${pr.title || ''}\n${pr.body || ''}`)) {
-                numbers.add(n);
-              }
-              for (const n of extractIssueNumbersFromBranch(pr.head?.ref)) {
-                numbers.add(n);
-              }
-              return [...numbers];
-            }
-
-            async function ensureAndMoveIssue(issueNumber, targetStatus, options = {}) {
-              const optionId = STATUS_OPTIONS[targetStatus];
-              if (!optionId) throw new Error(`Unknown status: ${targetStatus}`);
-
-              const issueRes = await github.graphql(
+            async function getIssueMeta(issueNumber) {
+              const res = await github.graphql(
                 `query($owner: String!, $repo: String!, $number: Int!) {
                   repository(owner: $owner, name: $repo) {
                     issue(number: $number) {
                       id
+                      number
                       state
+                      assignees(first: 5) { nodes { login } }
+                      milestone { number title }
                       projectItems(first: 20) {
                         nodes {
                           id
@@ -106,19 +104,30 @@ jobs:
                 }`,
                 { owner, repo, number: issueNumber }
               );
+              return res?.repository?.issue || null;
+            }
 
-              const issue = issueRes?.repository?.issue;
-              if (!issue) {
-                core.info(`#${issueNumber} is not an issue in ${owner}/${repo}, skipping.`);
-                return;
-              }
+            async function closeIssueIfOpen(issue, reason) {
+              if (!issue || issue.state === 'CLOSED') return;
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: issue.number,
+                state: 'closed',
+                state_reason: 'completed',
+              });
+              core.info(`Closed issue #${issue.number} (${reason}) so Milestone progress updates.`);
+            }
+
+            async function ensureAndMoveIssue(issue, targetStatus) {
+              const optionId = STATUS_OPTIONS[targetStatus];
+              if (!optionId) throw new Error(`Unknown status: ${targetStatus}`);
 
               let item = (issue.projectItems?.nodes || []).find((n) => n.project?.id === PROJECT_ID);
               const currentStatus = item?.fieldValueByName?.name || null;
 
-              if (options.skipIfIn && options.skipIfIn.includes(currentStatus)) {
-                core.info(`Issue #${issueNumber} is already in "${currentStatus}", leaving unchanged.`);
-                return;
+              if (item && currentStatus === targetStatus) {
+                return false;
               }
 
               if (!item) {
@@ -131,7 +140,7 @@ jobs:
                   { projectId: PROJECT_ID, contentId: issue.id }
                 );
                 item = addRes.addProjectV2ItemById.item;
-                core.info(`Added issue #${issueNumber} to project board.`);
+                core.info(`Added issue #${issue.number} to Kanban board.`);
               }
 
               await github.graphql(
@@ -154,57 +163,173 @@ jobs:
                   optionId,
                 }
               );
-              core.info(`Moved issue #${issueNumber}: "${currentStatus || 'None'}" -> "${targetStatus}".`);
+              core.info(`Moved issue #${issue.number}: "${currentStatus || 'None'}" -> "${targetStatus}".`);
+              return true;
             }
 
-            let targetStatus = null;
-            let issueNumbers = [];
-            let moveOptions = {};
+            async function reconcileAll() {
+              const res = await github.graphql(
+                `query($owner: String!, $repo: String!) {
+                  repository(owner: $owner, name: $repo) {
+                    issues(first: 100, orderBy: { field: CREATED_AT, direction: ASC }) {
+                      nodes {
+                        id
+                        number
+                        state
+                        assignees(first: 5) { nodes { login } }
+                        milestone { number title }
+                        projectItems(first: 20) {
+                          nodes {
+                            id
+                            project { id }
+                            fieldValueByName(name: "Status") {
+                              ... on ProjectV2ItemFieldSingleSelectValue { name }
+                            }
+                          }
+                        }
+                      }
+                    }
+                    pullRequests(first: 100, orderBy: { field: UPDATED_AT, direction: DESC }) {
+                      nodes {
+                        number
+                        title
+                        body
+                        state
+                        isDraft
+                        merged
+                        reviewDecision
+                        headRefName
+                        closingIssuesReferences(first: 20) { nodes { number } }
+                      }
+                    }
+                  }
+                }`,
+                { owner, repo }
+              );
 
-            if (event === 'issues') {
-              issueNumbers = [payload.issue.number];
-              if (payload.action === 'assigned') {
-                targetStatus = 'In Progress';
-                moveOptions = { skipIfIn: ['In Review', 'Done'] };
-              } else if (payload.action === 'closed') {
-                targetStatus = 'Done';
-              } else if (payload.action === 'reopened') {
-                targetStatus = 'In Progress';
+              const issues = res.repository.issues.nodes || [];
+              const prs = res.repository.pullRequests.nodes || [];
+              const issueMap = new Map(issues.map((i) => [i.number, i]));
+              const desired = new Map(); // issueNumber -> { status, shouldClose, reason }
+
+              const bump = (num, status, shouldClose, reason) => {
+                if (!issueMap.has(num)) return;
+                const prev = desired.get(num);
+                if (!prev || STATUS_RANK[status] > STATUS_RANK[prev.status]) {
+                  desired.set(num, { status, shouldClose: Boolean(shouldClose), reason });
+                } else if (STATUS_RANK[status] === STATUS_RANK[prev.status] && shouldClose) {
+                  prev.shouldClose = true;
+                  prev.reason = reason;
+                }
+              };
+
+              // 1. Existing branches in the repo
+              const branches = await github.paginate(github.rest.repos.listBranches, {
+                owner,
+                repo,
+                per_page: 100,
+              });
+              for (const br of branches) {
+                for (const num of extractIssueNumbersFromBranch(br.name)) {
+                  bump(num, 'In Progress', false, `branch ${br.name}`);
+                }
               }
-            } else if (event === 'create' && payload.ref_type === 'branch') {
-              issueNumbers = extractIssueNumbersFromBranch(payload.ref);
-              targetStatus = 'In Progress';
-              moveOptions = { skipIfIn: ['In Review', 'Done'] };
-            } else if (event === 'pull_request' || event === 'pull_request_target') {
-              const pr = payload.pull_request;
-              issueNumbers = await getLinkedIssuesForPr(pr);
-              if (payload.action === 'closed' && pr.merged) {
-                targetStatus = 'Done';
-              } else if (
-                payload.action === 'opened' ||
-                payload.action === 'reopened' ||
-                payload.action === 'ready_for_review'
-              ) {
-                targetStatus = pr.draft ? 'In Progress' : 'In Review';
+
+              // 2. Pull requests (open, draft, approved, changes_requested, merged)
+              for (const pr of prs) {
+                const linked = new Set();
+                for (const node of pr.closingIssuesReferences?.nodes || []) linked.add(node.number);
+                for (const n of extractIssueNumbersFromText(`${pr.title || ''}\n${pr.body || ''}`)) linked.add(n);
+                for (const n of extractIssueNumbersFromBranch(pr.headRefName)) linked.add(n);
+
+                for (const num of linked) {
+                  if (pr.merged) {
+                    bump(num, 'Done', true, `PR #${pr.number} merged`);
+                  } else if (pr.state === 'OPEN') {
+                    if (pr.reviewDecision === 'APPROVED') {
+                      bump(num, 'Done', true, `PR #${pr.number} approved`);
+                    } else if (pr.reviewDecision === 'CHANGES_REQUESTED' || pr.isDraft) {
+                      bump(num, 'In Progress', false, `PR #${pr.number} ${pr.isDraft ? 'draft' : 'changes requested'}`);
+                    } else {
+                      bump(num, 'In Review', false, `PR #${pr.number} open`);
+                    }
+                  }
+                }
               }
-            } else if (event === 'pull_request_review' && payload.action === 'submitted') {
-              const pr = payload.pull_request;
-              const state = (payload.review?.state || '').toLowerCase();
-              issueNumbers = await getLinkedIssuesForPr(pr);
-              if (state === 'changes_requested') {
-                targetStatus = 'In Progress';
-                moveOptions = { skipIfIn: ['Done'] };
-              } else if (state === 'approved') {
-                targetStatus = 'In Review';
-                moveOptions = { skipIfIn: ['Done'] };
+
+              // 3. Apply transitions across all issues
+              let movedCount = 0;
+              let closedCount = 0;
+
+              for (const issue of issues) {
+                const item = (issue.projectItems?.nodes || []).find((n) => n.project?.id === PROJECT_ID);
+                const currentStatus = item?.fieldValueByName?.name || null;
+                const rec = desired.get(issue.number);
+
+                let targetStatus = currentStatus || 'Backlog';
+                if (issue.state === 'CLOSED') {
+                  targetStatus = 'Done';
+                } else if (rec) {
+                  if (rec.status === 'Done') {
+                    targetStatus = 'Done';
+                    if (rec.shouldClose) {
+                      await closeIssueIfOpen(issue, rec.reason);
+                      closedCount += 1;
+                    }
+                  } else if (rec.status === 'In Review' && currentStatus !== 'Done') {
+                    targetStatus = 'In Review';
+                  } else if (rec.status === 'In Progress' && currentStatus !== 'Done') {
+                    targetStatus = 'In Progress';
+                  }
+                } else if (issue.assignees?.nodes?.length > 0 && (!currentStatus || currentStatus === 'Backlog' || currentStatus === 'Todo')) {
+                  targetStatus = 'In Progress';
+                }
+
+                const moved = await ensureAndMoveIssue(issue, targetStatus);
+                if (moved) movedCount += 1;
               }
+
+              core.info(`Reconcile complete: ${issues.length} issues checked, ${movedCount} moved, ${closedCount} auto-closed.`);
             }
 
-            if (!targetStatus || issueNumbers.length === 0) {
-              core.info(`No Kanban transition needed (event=${event}, action=${payload.action}, issues=${issueNumbers.join(',')}).`);
+            if (event === 'schedule' || event === 'workflow_dispatch') {
+              await reconcileAll();
               return;
             }
 
-            for (const num of issueNumbers) {
-              await ensureAndMoveIssue(num, targetStatus, moveOptions);
+            if (event === 'issues') {
+              const issue = await getIssueMeta(payload.issue.number);
+              if (!issue) return;
+              if (payload.action === 'closed') {
+                await ensureAndMoveIssue(issue, 'Done');
+              } else if (payload.action === 'reopened') {
+                await ensureAndMoveIssue(issue, 'In Progress');
+              } else if (payload.action === 'assigned') {
+                const item = (issue.projectItems?.nodes || []).find((n) => n.project?.id === PROJECT_ID);
+                const currentStatus = item?.fieldValueByName?.name || null;
+                if (currentStatus !== 'In Review' && currentStatus !== 'Done') {
+                  await ensureAndMoveIssue(issue, 'In Progress');
+                }
+              } else if (payload.action === 'opened') {
+                const item = (issue.projectItems?.nodes || []).find((n) => n.project?.id === PROJECT_ID);
+                if (!item) {
+                  await ensureAndMoveIssue(issue, 'Backlog');
+                }
+              } else if (payload.action === 'unassigned') {
+                await reconcileAll();
+              }
+              return;
+            }
+
+            if (event === 'create' && payload.ref_type === 'branch') {
+              const nums = extractIssueNumbersFromBranch(payload.ref);
+              for (const num of nums) {
+                const issue = await getIssueMeta(num);
+                if (!issue) continue;
+                const item = (issue.projectItems?.nodes || []).find((n) => n.project?.id === PROJECT_ID);
+                const currentStatus = item?.fieldValueByName?.name || null;
+                if (currentStatus !== 'In Review' && currentStatus !== 'Done') {
+                  await ensureAndMoveIssue(issue, 'In Progress');
+                }
+              }
             }
