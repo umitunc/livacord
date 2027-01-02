@@ -66,6 +66,17 @@ jobs:
               return [...found];
             }
 
+            function hasCrossRepoIssueRef(text) {
+              if (!text) return false;
+              const re = /(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|part of|refs?)\s*:?\s*([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)#\d+/gi;
+              for (const m of text.matchAll(re)) {
+                if (m[1].toLowerCase() !== tokenOwnerLower || m[2].toLowerCase() !== tokenRepoLower) {
+                  return true;
+                }
+              }
+              return false;
+            }
+
             function extractIssueNumbersFromBranch(branch) {
               if (!branch) return [];
               const lower = branch.toLowerCase();
@@ -237,10 +248,14 @@ jobs:
 
               // 2. Pull requests (open, draft, approved, changes_requested, merged)
               for (const pr of prs) {
+                const prText = `${pr.title || ''}\n${pr.body || ''}`;
                 const linked = new Set();
                 for (const node of pr.closingIssuesReferences?.nodes || []) linked.add(node.number);
-                for (const n of extractIssueNumbersFromText(`${pr.title || ''}\n${pr.body || ''}`)) linked.add(n);
-                for (const n of extractIssueNumbersFromBranch(pr.headRefName)) linked.add(n);
+                for (const n of extractIssueNumbersFromText(prText)) linked.add(n);
+                // Avoid matching fork issue numbers from branch names (e.g. "Closes fork/repo#9" + branch "i18n/9-...")
+                if (linked.size === 0 && !hasCrossRepoIssueRef(prText)) {
+                  for (const n of extractIssueNumbersFromBranch(pr.headRefName)) linked.add(n);
+                }
 
                 for (const num of linked) {
                   if (pr.merged) {
