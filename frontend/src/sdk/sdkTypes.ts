@@ -11,4 +11,8 @@ export interface LiveKitWorkspaceProps {
   readonly showBrandBar?: boolean;
   readonly rbacScope?: string;
   readonly className?: string;
+  readonly livekitUrl?: string;
+  readonly token?: string;
+  readonly onDisconnected?: () => void;
+  readonly onConnectionError?: (error: Error) => void;
 }

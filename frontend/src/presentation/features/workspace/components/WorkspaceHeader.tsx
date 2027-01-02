@@ -1,8 +1,10 @@
 import { Hash, Phone, Users, Volume2 } from 'lucide-react';
 import { Button } from 'truncgil-uxigl/core';
+import type { ConnectionPhase } from '@domain/entities/MediaConnection';
 import type { RoomKind } from '@domain/entities/Room';
 import { LocaleToggle, StatusBadge, ThemeToggle } from '@presentation/components/common';
 import { useTranslation } from '@presentation/hooks/useTranslation';
+import { ConnectionStatusPill } from './ConnectionStatusPill';
 
 function RoomHeaderIcon({ roomKind }: { readonly roomKind?: RoomKind | null }) {
   if (roomKind === 'text') {
@@ -23,6 +25,7 @@ export interface WorkspaceHeaderProps {
   readonly participantCount: number;
   readonly isSpotlight: boolean;
   readonly isRoomLocked?: boolean;
+  readonly connectionPhase?: ConnectionPhase;
   readonly memberCount?: number;
   readonly onOpenMembers?: () => void;
 }
@@ -33,6 +36,7 @@ export function WorkspaceHeader({
   participantCount,
   isSpotlight,
   isRoomLocked = false,
+  connectionPhase,
   memberCount,
   onOpenMembers,
 }: WorkspaceHeaderProps) {
@@ -59,6 +63,7 @@ export function WorkspaceHeader({
         </div>
       </div>
       <div className="lc-header-actions">
+        <ConnectionStatusPill phase={connectionPhase} />
         {isRoomLocked ? (
           <StatusBadge
             variant="private"

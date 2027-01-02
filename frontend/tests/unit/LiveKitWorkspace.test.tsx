@@ -129,4 +129,25 @@ describe('LiveKitWorkspace SDK', () => {
     });
     expect(container.querySelector('.lc-host-sidebar--open')).toBeNull();
   });
+
+  it('accepts optional LiveKit URL, token, and lifecycle callbacks with zero iframes', () => {
+    const onDisconnected = vi.fn();
+    const onConnectionError = vi.fn();
+
+    const container = mount(
+      <WorkspaceProvider authAdapter={createDemoAdapter()} defaultTheme="dark" locale="en">
+        <LiveKitWorkspace
+          theme="auto"
+          livekitUrl="wss://rtc.example.com"
+          onDisconnected={onDisconnected}
+          onConnectionError={onConnectionError}
+        />
+      </WorkspaceProvider>,
+    );
+
+    expect(container.querySelectorAll('iframe')).toHaveLength(0);
+    expect(container.querySelector('[data-embedded-sdk="true"]')).not.toBeNull();
+    expect(onDisconnected).not.toHaveBeenCalled();
+    expect(onConnectionError).not.toHaveBeenCalled();
+  });
 });

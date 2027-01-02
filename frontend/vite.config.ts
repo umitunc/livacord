@@ -33,6 +33,9 @@ export default defineConfig({
           if (id.includes('node_modules/truncgil-uxigl')) {
             return 'uxigl-ui';
           }
+          if (id.includes('node_modules/livekit-client') || id.includes('node_modules/@livekit/')) {
+            return 'livekit-vendor';
+          }
           return undefined;
         },
       },

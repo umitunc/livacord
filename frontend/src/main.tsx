@@ -21,6 +21,7 @@ import '@presentation/styles/embedded-sdk.css';
 import '@presentation/styles/forbidden-page.css';
 import '@presentation/styles/room-access-modals.css';
 import '@presentation/styles/room-members-modal.css';
+import '@presentation/styles/livekit-media.css';
 import '@presentation/styles/mobile.css';
 import { WorkspaceProvider } from '@presentation/providers/WorkspaceProvider';
 import { App } from './App';

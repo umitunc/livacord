@@ -19,6 +19,9 @@ export interface WorkspaceContextValue {
   readonly dictionary: TranslationDictionary;
   readonly t: (key: TranslationKey, params?: TranslationParams) => string;
   readonly livekitUrl?: string;
+  readonly livekitToken?: string;
+  readonly onRoomDisconnected?: () => void;
+  readonly onConnectionError?: (error: Error) => void;
   readonly apiBaseUrl?: string;
   readonly isEmbedded: boolean;
   readonly hostUser?: HostSession;

@@ -8,6 +8,7 @@ import { useTranslation } from '@presentation/hooks/useTranslation';
 export interface ParticipantCardProps {
   readonly participant: Participant;
   readonly isLocalUser?: boolean;
+  readonly videoNode?: ReactNode;
   readonly onStartDirectCall?: (participant: Participant) => void;
   readonly moderationControl?: ReactNode;
 }
@@ -15,6 +16,7 @@ export interface ParticipantCardProps {
 export function ParticipantCard({
   participant,
   isLocalUser = false,
+  videoNode,
   onStartDirectCall,
   moderationControl,
 }: ParticipantCardProps) {
@@ -65,20 +67,22 @@ export function ParticipantCard({
       ) : null}
 
       <div className="lc-participant-card__media">
-        <div
-          className={
-            participant.hasVideo
-              ? 'lc-participant-card__avatar-frame lc-participant-card__avatar-frame--video'
-              : 'lc-participant-card__avatar-frame lc-participant-card__avatar-frame--ring'
-          }
-        >
-          <AvatarWithPresence
-            name={participant.displayName}
-            size="lg"
-            status={participant.presence}
-            isSpeaking={isActivelySpeaking}
-          />
-        </div>
+        {videoNode ?? (
+          <div
+            className={
+              participant.hasVideo
+                ? 'lc-participant-card__avatar-frame lc-participant-card__avatar-frame--video'
+                : 'lc-participant-card__avatar-frame lc-participant-card__avatar-frame--ring'
+            }
+          >
+            <AvatarWithPresence
+              name={participant.displayName}
+              size="lg"
+              status={participant.presence}
+              isSpeaking={isActivelySpeaking}
+            />
+          </div>
+        )}
       </div>
 
       <footer className="lc-participant-card__footer">

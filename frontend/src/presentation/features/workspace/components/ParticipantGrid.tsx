@@ -15,6 +15,7 @@ export interface ParticipantGridProps {
   readonly maxVisible?: number;
   readonly onStartDirectCall?: (participant: Participant) => void;
   readonly renderModerationControl?: (participant: Participant) => ReactNode;
+  readonly renderParticipantMedia?: (participant: Participant) => ReactNode;
 }
 
 export function ParticipantGrid({
@@ -23,6 +24,7 @@ export function ParticipantGrid({
   maxVisible = MAX_GRID_PARTICIPANTS,
   onStartDirectCall,
   renderModerationControl,
+  renderParticipantMedia,
 }: ParticipantGridProps) {
   const { t } = useTranslation();
   const { visible, overflowCount } = sliceVisibleParticipants(participants, maxVisible);
@@ -41,6 +43,7 @@ export function ParticipantGrid({
             <ParticipantCard
               participant={participant}
               isLocalUser={participant.id === localUserId}
+              videoNode={renderParticipantMedia?.(participant)}
               onStartDirectCall={onStartDirectCall}
               moderationControl={renderModerationControl?.(participant)}
             />

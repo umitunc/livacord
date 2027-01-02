@@ -23,6 +23,10 @@ export function LiveKitWorkspace({
   showBrandBar = true,
   rbacScope,
   className,
+  livekitUrl,
+  token,
+  onDisconnected,
+  onConnectionError,
 }: LiveKitWorkspaceProps) {
   const parent = useWorkspaceContext();
   const systemPrefersDark = useSystemPrefersDark();
@@ -50,9 +54,23 @@ export function LiveKitWorkspace({
       locale: resolvedLocale,
       dictionary,
       t,
+      livekitUrl: livekitUrl ?? parent.livekitUrl,
+      livekitToken: token ?? parent.livekitToken,
+      onRoomDisconnected: onDisconnected ?? parent.onRoomDisconnected,
+      onConnectionError: onConnectionError ?? parent.onConnectionError,
       isEmbedded: true,
     }),
-    [parent, resolvedTheme, resolvedLocale, dictionary, t],
+    [
+      parent,
+      resolvedTheme,
+      resolvedLocale,
+      dictionary,
+      t,
+      livekitUrl,
+      token,
+      onDisconnected,
+      onConnectionError,
+    ],
   );
 
   const rootClasses = ['lc-sdk-workspace', className ?? ''].filter(Boolean).join(' ');

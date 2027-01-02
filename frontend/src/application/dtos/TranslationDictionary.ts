@@ -1,6 +1,9 @@
+import type { LiveKitTranslationDictionary } from './LiveKitTranslationDictionary';
 import type { RoomAccessTranslationDictionary } from './RoomAccessTranslationDictionary';
 
-export interface TranslationDictionary extends RoomAccessTranslationDictionary {
+export interface TranslationDictionary
+  extends RoomAccessTranslationDictionary,
+    LiveKitTranslationDictionary {
   readonly 'common.brandName': string;
   readonly 'common.pageTitle': string;
   readonly 'common.theme.toLight': string;

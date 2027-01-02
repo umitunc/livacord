@@ -11,6 +11,8 @@ import { directCallMessagesEn } from './directCall.en';
 import { directCallMessagesTr } from './directCall.tr';
 import { embeddedMessagesEn } from './embedded.en';
 import { embeddedMessagesTr } from './embedded.tr';
+import { livekitMessagesEn } from './livekit.en';
+import { livekitMessagesTr } from './livekit.tr';
 import { moderationMessagesEn } from './moderation.en';
 import { moderationMessagesTr } from './moderation.tr';
 import { roomAccessMessagesEn } from './roomAccess.en';
@@ -27,6 +29,7 @@ const trDictionary: TranslationDictionary = {
   ...authMessagesTr,
   ...chatMessagesTr,
   ...embeddedMessagesTr,
+  ...livekitMessagesTr,
 };
 
 const enDictionary: TranslationDictionary = {
@@ -38,6 +41,7 @@ const enDictionary: TranslationDictionary = {
   ...authMessagesEn,
   ...chatMessagesEn,
   ...embeddedMessagesEn,
+  ...livekitMessagesEn,
 };
 
 export class LocalizedTranslationRepository

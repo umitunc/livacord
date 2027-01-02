@@ -16,6 +16,8 @@ export interface CallStageProps {
   readonly localUserId?: string;
   readonly onStartDirectCall?: (participant: Participant) => void;
   readonly renderModerationControl?: (participant: Participant) => ReactNode;
+  readonly renderScreenShareMedia?: (session: ScreenShareSession) => ReactNode;
+  readonly renderParticipantMedia?: (participant: Participant) => ReactNode;
 }
 
 export function CallStage({
@@ -26,6 +28,8 @@ export function CallStage({
   localUserId,
   onStartDirectCall,
   renderModerationControl,
+  renderScreenShareMedia,
+  renderParticipantMedia,
 }: CallStageProps) {
   const { t } = useTranslation();
   const spotlight = useScreenShareSpotlight(screenShares, participants);
@@ -67,6 +71,7 @@ export function CallStage({
           session={spotlight.spotlightSession}
           presenter={spotlight.presenter}
           participants={participants}
+          mediaNode={renderScreenShareMedia?.(spotlight.spotlightSession)}
         />
       </section>
     );
@@ -79,6 +84,7 @@ export function CallStage({
         localUserId={localUserId}
         onStartDirectCall={onStartDirectCall}
         renderModerationControl={renderModerationControl}
+        renderParticipantMedia={renderParticipantMedia}
       />
     </section>
   );
