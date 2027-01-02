@@ -210,7 +210,12 @@ jobs:
                         merged
                         reviewDecision
                         headRefName
-                        closingIssuesReferences(first: 20) { nodes { number } }
+                        closingIssuesReferences(first: 20) {
+                          nodes {
+                            number
+                            repository { nameWithOwner }
+                          }
+                        }
                       }
                     }
                   }
@@ -250,7 +255,11 @@ jobs:
               for (const pr of prs) {
                 const prText = `${pr.title || ''}\n${pr.body || ''}`;
                 const linked = new Set();
-                for (const node of pr.closingIssuesReferences?.nodes || []) linked.add(node.number);
+                for (const node of pr.closingIssuesReferences?.nodes || []) {
+                  if (node.repository?.nameWithOwner?.toLowerCase() === `${tokenOwnerLower}/${tokenRepoLower}`) {
+                    linked.add(node.number);
+                  }
+                }
                 for (const n of extractIssueNumbersFromText(prText)) linked.add(n);
                 // Avoid matching fork issue numbers from branch names (e.g. "Closes fork/repo#9" + branch "i18n/9-...")
                 if (linked.size === 0 && !hasCrossRepoIssueRef(prText)) {
