@@ -1,10 +1,11 @@
 <div align="center">
   <p>
-    <img src="docs/logo/livacord-colored.png" alt="Livacord Logo" width="360" />
+    <img src="docs/logo/livacord-amblem.png" alt="Livacord Icon Logo" width="128" />
   </p>
   <p>
-    <img src="docs/logo/livacord-amblem.png" alt="Livacord Emblem" width="128" />
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <img src="docs/logo/livacord-colored.png" alt="Livacord Wordmark" width="360" />
+  </p>
+  <p>
     <img src="docs/logo/livacord-maskod.png" alt="Livacord 3D Mascot" width="148" />
   </p>
 
