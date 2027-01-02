@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoomType {
+  voice_video
+  text
+  p2p
+
+  @@map("room_type")
+}
+
+enum RoomVisibility {
+  public
+  private
+
+  @@map("room_visibility")
+}
+
+enum RoomMemberRole {
+  admin
+  moderator
+  member
+
+  @@map("room_member_role")
+}
+
+model Room {
+  id           String         @id @default(uuid()) @db.Uuid
+  slug         String         @unique @db.VarChar(64)
+  name         String         @db.VarChar(80)
+  type         RoomType
+  visibility   RoomVisibility @default(public)
+  allowedRoles Json           @default("[]") @map("allowed_roles")
+  isLocked     Boolean        @default(false) @map("is_locked")
+  createdBy    String         @map("created_by") @db.VarChar(128)
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  members  RoomMember[]
+  messages RoomMessage[]
+
+  @@index([visibility, createdAt])
+  @@map("rooms")
+}
+
+model RoomMember {
+  id             String         @id @default(uuid()) @db.Uuid
+  roomId         String         @map("room_id") @db.Uuid
+  externalUserId String         @map("external_user_id") @db.VarChar(128)
+  role           RoomMemberRole @default(member)
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, externalUserId])
+  @@index([externalUserId])
+  @@map("room_members")
+}
+
+model RoomMessage {
+  id         String   @id @default(uuid()) @db.Uuid
+  roomId     String   @map("room_id") @db.Uuid
+  senderId   String   @map("sender_id") @db.VarChar(128)
+  senderName String   @map("sender_name") @db.VarChar(120)
+  content    String   @db.Text
+  isPinned   Boolean  @default(false) @map("is_pinned")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt])
+  @@map("room_messages")
+}
